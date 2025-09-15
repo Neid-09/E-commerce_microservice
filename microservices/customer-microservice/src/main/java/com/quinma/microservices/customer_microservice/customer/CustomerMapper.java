@@ -21,15 +21,15 @@ public class CustomerMapper {
     }
 
     public Customer toCustomerEntity(CustomerRequest customerRequest) {
-        Customer customer = new Customer();
-        customer.setId(customerRequest.id());
-        customer.setFirstName(customerRequest.firstName());
-        customer.setLastName(customerRequest.lastName());
-        customer.setEmail(customerRequest.email());
-        customer.setPhone(customerRequest.phone());
-        customer.setAddress(customerRequest.address());
-        customer.setCity(customerRequest.city());
-        return customer;
+        return Customer.builder()
+                .id(customerRequest.id())
+                .firstName(customerRequest.firstName())
+                .lastName(customerRequest.lastName())
+                .email(customerRequest.email())
+                .phone(customerRequest.phone())
+                .address(customerRequest.address())
+                .city(customerRequest.city())
+                .build();
     }
 
 
