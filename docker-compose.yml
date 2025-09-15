@@ -1,0 +1,35 @@
+services:
+  db_customers:
+    image: mysql:8.0.33
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: customers_db
+      MYSQL_USER: user_db
+      MYSQL_PASSWORD: passwor_user_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./mysql_data:/var/lib/mysql 
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql ## <--- Este archivo se ejecuta al iniciar el contenedor
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-proot",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  microservices_network:
+    driver: bridge  
+
+volumes:
+  mysql_data:

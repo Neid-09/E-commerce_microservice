@@ -1,0 +1,20 @@
+spring:
+    mvc:
+        servlet:
+            path: /api/v1
+    datasource:
+        url: jdbc:mysql://localhost:3307/customers_db?useSSL=false&serverTimezone=UTC
+        username: ${MYSQL_USER:user_db}
+        password: ${MYSQL_PASSWORD:passwor_user_db}
+        driver-class-name: com.mysql.cj.jdbc.Driver
+
+    jpa:
+        hibernate:
+            ddl-auto: update   # crea/actualiza tablas
+        show-sql: true
+        properties:
+            hibernate:
+                format_sql: true
+                dialect: org.hibernate.dialect.MySQL8Dialect  # usa el dialecto correcto
+server:
+    port: 8081

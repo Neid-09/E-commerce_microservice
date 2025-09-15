@@ -1,0 +1,14 @@
+spring:
+    application:
+        name: config-server
+# Como no vamos a usar git debemos especificar el perfil en nativo ademas de la ubicacion
+# de los archivos de configuracion
+    profiles:
+        active: native
+    cloud:
+        config:
+            server:
+                native:
+                    search-locations: classpath:/config
+server:
+    port: 8888
